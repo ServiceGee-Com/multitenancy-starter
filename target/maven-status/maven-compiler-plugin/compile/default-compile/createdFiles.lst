@@ -1,0 +1,11 @@
+com\servicegee\multitenancy\web\TenantTokenService.class
+com\servicegee\multitenancy\context\TenantContext.class
+com\servicegee\multitenancy\web\TenantRequestFilter.class
+com\servicegee\multitenancy\db\TenantSchemaValidator.class
+com\servicegee\multitenancy\config\HibernateMultiTenantConfig.class
+com\servicegee\multitenancy\db\SchemaMultiTenantConnectionProvider.class
+com\servicegee\multitenancy\config\MultitenancyProperties.class
+com\servicegee\multitenancy\config\TenantAutoConfiguration.class
+com\servicegee\multitenancy\db\CurrentTenantResolver.class
+com\servicegee\multitenancy\feign\AuthorizationForwardingFeignInterceptor.class
+META-INF\spring-configuration-metadata.json

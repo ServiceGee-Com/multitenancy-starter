@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "name": "app.multitenancy",
+      "type": "com.servicegee.multitenancy.config.MultitenancyProperties",
+      "sourceType": "com.servicegee.multitenancy.config.MultitenancyProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "app.multitenancy.default-schema",
+      "type": "java.lang.String",
+      "sourceType": "com.servicegee.multitenancy.config.MultitenancyProperties",
+      "defaultValue": "sg_master"
+    },
+    {
+      "name": "app.multitenancy.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.servicegee.multitenancy.config.MultitenancyProperties",
+      "defaultValue": true
+    },
+    {
+      "name": "app.multitenancy.jwt-schema-claim",
+      "type": "java.lang.String",
+      "sourceType": "com.servicegee.multitenancy.config.MultitenancyProperties",
+      "defaultValue": "schema"
+    },
+    {
+      "name": "app.multitenancy.public-paths",
+      "type": "java.util.List<java.lang.String>",
+      "sourceType": "com.servicegee.multitenancy.config.MultitenancyProperties"
+    }
+  ],
+  "hints": []
+}
