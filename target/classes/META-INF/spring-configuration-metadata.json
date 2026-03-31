@@ -4,6 +4,16 @@
       "name": "app.multitenancy",
       "type": "com.servicegee.multitenancy.config.MultitenancyProperties",
       "sourceType": "com.servicegee.multitenancy.config.MultitenancyProperties"
+    },
+    {
+      "name": "app.multitenancy.jwt",
+      "type": "com.servicegee.multitenancy.jwt.MultiTenancyJwtProperties",
+      "sourceType": "com.servicegee.multitenancy.jwt.MultiTenancyJwtProperties"
+    },
+    {
+      "name": "security.jwt",
+      "type": "com.servicegee.multitenancy.jwt.JwtSecurityProperties",
+      "sourceType": "com.servicegee.multitenancy.jwt.JwtSecurityProperties"
     }
   ],
   "properties": [
@@ -26,9 +36,22 @@
       "defaultValue": "schema"
     },
     {
+      "name": "app.multitenancy.jwt.schema-claim",
+      "type": "java.lang.String",
+      "description": "JWT claim name that contains tenant schema. Example: schema",
+      "sourceType": "com.servicegee.multitenancy.jwt.MultiTenancyJwtProperties",
+      "defaultValue": "schema"
+    },
+    {
       "name": "app.multitenancy.public-paths",
       "type": "java.util.List<java.lang.String>",
       "sourceType": "com.servicegee.multitenancy.config.MultitenancyProperties"
+    },
+    {
+      "name": "security.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Base64 encoded HMAC secret.",
+      "sourceType": "com.servicegee.multitenancy.jwt.JwtSecurityProperties"
     }
   ],
   "hints": []

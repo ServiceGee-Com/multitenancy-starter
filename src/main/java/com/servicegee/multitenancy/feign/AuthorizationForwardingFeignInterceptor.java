@@ -1,6 +1,7 @@
 package com.servicegee.multitenancy.feign;
 
 import org.springframework.util.StringUtils;
+import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -10,20 +11,23 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public class AuthorizationForwardingFeignInterceptor implements RequestInterceptor {
 
+    private static final String AUTHORIZATION = "Authorization";
+
     @Override
     public void apply(RequestTemplate template) {
-        ServletRequestAttributes attributes =
-                (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-
-        if (attributes == null) {
+        RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
+        if (!(attributes instanceof ServletRequestAttributes servletRequestAttributes)) {
             return;
         }
 
-        HttpServletRequest request = attributes.getRequest();
-        String authHeader = request.getHeader("Authorization");
+        HttpServletRequest request = servletRequestAttributes.getRequest();
+        if (request == null) {
+            return;
+        }
 
+        String authHeader = request.getHeader(AUTHORIZATION);
         if (StringUtils.hasText(authHeader)) {
-            template.header("Authorization", authHeader);
+            template.header(AUTHORIZATION, authHeader);
         }
     }
 }

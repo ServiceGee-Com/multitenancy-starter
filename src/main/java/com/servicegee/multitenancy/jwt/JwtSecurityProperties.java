@@ -1,0 +1,20 @@
+package com.servicegee.multitenancy.jwt;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@ConfigurationProperties(prefix = "security.jwt")
+public class JwtSecurityProperties {
+
+    /**
+     * Base64 encoded HMAC secret.
+     */
+    private String secret;
+
+    public String getSecret() {
+        return secret;
+    }
+
+    public void setSecret(String secret) {
+        this.secret = secret;
+    }
+}

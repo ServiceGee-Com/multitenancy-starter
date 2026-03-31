@@ -1,1 +1,3 @@
 com.servicegee.multitenancy.config.TenantAutoConfiguration
+com.servicegee.multitenancy.jwt.JwtSupportAutoConfiguration
+com.servicegee.multitenancy.feign.FeignAuthForwardingAutoConfiguration
